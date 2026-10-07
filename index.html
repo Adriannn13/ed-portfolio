@@ -148,9 +148,9 @@
                     <div class="portrait-frame">
                         <div class="portrait-glow-aura"></div>
 
-                        <!-- Image Crossfade Container -->
-                        <div class="portrait-slideshow">
-                            <img src="assets/m.jpg" class="slide active" alt="Adrian Cerenado Portrait" loading="eager">
+                        <!-- Cursor-directed portrait frames -->
+                        <div class="portrait-slideshow portrait-look" id="portrait-look">
+                            <img src="assets/center.jpg.png" class="slide active" id="portrait-image" alt="Adrian Cerenado Portrait" loading="eager" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -203,12 +203,13 @@
                             eager to explore new frameworks, tools, and paradigms.</p>
                     </div>
 
-                    <div class="focus-card reveal-right delay-1">
-                        <h3>Currently Focused On</h3>
-                        <ul class="focus-list" id="focus-list">
-                            <!-- Rendered Dynamically -->
-                        </ul>
-                    </div>
+                    <figure class="workspace-card reveal-right delay-1">
+                        <img src="assets/setup.jpg" alt="Adrian's personal development workspace with a laptop, monitor, keyboard, and desk clock">
+                        <figcaption class="workspace-card-content">
+                            <span class="workspace-card-label">My Workspace</span>
+                            <p id="workspace-description">This is the simple setup where I do most of my learning and project work. I like keeping it practical: a laptop, an extra screen, and a few essentials that help me stay organized. It is not a fancy studio, but it is a space that keeps me focused, lets me solve problems without distractions, and reminds me that steady progress matters more than having the perfect setup.</p>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -673,7 +674,6 @@
     <div class="chatbot-launcher-wrapper" id="chatbot-launcher-wrapper">
         <button class="chatbot-launcher-btn" id="chatbot-launcher-btn" aria-label="Open AI Portfolio Assistant"
             title="Ask AI Portfolio Assistant">
-            <span class="chatbot-launcher-aura"></span>
             <div class="chatbot-launcher-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -763,9 +763,97 @@
         document.addEventListener("DOMContentLoaded", () => {
             // Ensure data is loaded
             const data = window.PortfolioData;
+
+            /* ======================================================================
+               PORTRAIT EYE TRACKING
+               ====================================================================== */
+            const portraitLook = document.getElementById("portrait-look");
+            const portraitImage = document.getElementById("portrait-image");
+            if (portraitLook && portraitImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                const portraitFrames = {
+                    center: "assets/center.jpg.png",
+                    up: "assets/up.jpg.png",
+                    upRight: "assets/up-right.jpg.png",
+                    right: "assets/right.jpg.png",
+                    // Uses the down frame until assets/down-right.jpg.png is added.
+                    downRight: "assets/down.jpg.png",
+                    down: "assets/down.jpg.png",
+                    downLeft: "assets/down-left.jpg.png",
+                    left: "assets/left.jpg.png",
+                    upLeft: "assets/up-left.jpg.png"
+                };
+                let activeDirection = "center";
+
+                Object.values(portraitFrames).forEach((src) => {
+                    const frame = new Image();
+                    frame.src = src;
+                });
+
+                const directions = ["right", "downRight", "down", "downLeft", "left", "upLeft", "up", "upRight"];
+                document.addEventListener("pointermove", (event) => {
+                    if (event.pointerType !== "mouse") return;
+
+                    const bounds = portraitLook.getBoundingClientRect();
+                    const x = event.clientX - (bounds.left + bounds.width / 2);
+                    const y = event.clientY - (bounds.top + bounds.height / 2);
+                    const distance = Math.hypot(x, y);
+                    const direction = distance < Math.max(28, bounds.width * 0.12)
+                        ? "center"
+                        : directions[(Math.round(Math.atan2(y, x) / (Math.PI / 4)) + 8) % 8];
+
+                    if (direction !== activeDirection) {
+                        activeDirection = direction;
+                        portraitLook.dataset.direction = direction;
+                        portraitImage.classList.add("is-switching");
+                        portraitImage.onload = () => portraitImage.classList.remove("is-switching");
+                        portraitImage.onerror = () => portraitImage.classList.remove("is-switching");
+                        portraitImage.src = portraitFrames[direction];
+                    }
+                });
+
+                window.addEventListener("blur", () => {
+                    activeDirection = "center";
+                    portraitLook.dataset.direction = "center";
+                    portraitImage.src = portraitFrames.center;
+                });
+            }
             if (!data) {
                 console.error("PortfolioData failed to load.");
                 return;
+            }
+
+            /* ======================================================================
+               WORKSPACE DESCRIPTION TYPEWRITER
+               ====================================================================== */
+            const workspaceDescription = document.getElementById("workspace-description");
+            if (workspaceDescription && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                const fullDescription = workspaceDescription.textContent.trim();
+                workspaceDescription.setAttribute("aria-label", fullDescription);
+
+                const typeDescription = () => {
+                    let characterIndex = 0;
+                    workspaceDescription.textContent = "";
+                    workspaceDescription.classList.add("is-typing");
+
+                    const typeNextCharacter = () => {
+                        workspaceDescription.textContent += fullDescription.charAt(characterIndex);
+                        characterIndex += 1;
+                        if (characterIndex < fullDescription.length) {
+                            window.setTimeout(typeNextCharacter, 11);
+                        } else {
+                            workspaceDescription.classList.remove("is-typing");
+                        }
+                    };
+                    typeNextCharacter();
+                };
+
+                const workspaceObserver = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        typeDescription();
+                        workspaceObserver.disconnect();
+                    }
+                }, { threshold: 0.35 });
+                workspaceObserver.observe(workspaceDescription);
             }
 
             /* ==========================================================================
@@ -790,16 +878,6 @@
             document.getElementById("contact-email-link").textContent = data.personal.email;
             document.getElementById("contact-email-link").href = `mailto:${data.personal.email}`;
             document.getElementById("avail-status").textContent = data.personal.status;
-
-            // 1. Render currently focused topics
-            const focusList = document.getElementById("focus-list");
-            focusList.innerHTML = "";
-            data.personal.focusedOn.forEach(item => {
-                const li = document.createElement("li");
-                li.className = "focus-item";
-                li.textContent = item;
-                focusList.appendChild(li);
-            });
 
             /* ==========================================================================
                SCROLL REVEAL OBSERVER & SCROLL TRANSITIONS

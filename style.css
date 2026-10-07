@@ -644,6 +644,39 @@ select {
   transition: transform 0.4s ease;
 }
 
+.portrait-look {
+  position: relative;
+  aspect-ratio: 432 / 380;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* Covers the faint generation seam in the up-left portrait frame. */
+.portrait-look[data-direction="upLeft"]::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 6.1%;
+  width: 3px;
+  height: 77%;
+  background: #FFFFFF;
+  pointer-events: none;
+}
+
+.portrait-frame .portrait-look img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.015);
+  transition: opacity 140ms ease;
+}
+
+.portrait-frame .portrait-look img.is-switching {
+  opacity: 0.48;
+}
+
 .mobile-portrait-badge {
   display: none;
 }
@@ -779,17 +812,17 @@ select {
 }
 
 .focus-card {
-  background-color: var(--bg-secondary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-md);
+  padding: var(--space-7);
+  box-shadow: none;
 }
 
 .focus-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--border-color);
   display: flex;
@@ -800,7 +833,7 @@ select {
 .focus-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-5);
   list-style: none;
 }
 
@@ -808,8 +841,9 @@ select {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .focus-item::before {
@@ -818,34 +852,97 @@ select {
   font-weight: bold;
 }
 
+.workspace-card {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.workspace-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 54%;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.workspace-card-content {
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.workspace-card-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.workspace-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.workspace-card p.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background: var(--accent-color);
+  animation: typingCaret 0.75s step-end infinite;
+}
+
+@keyframes typingCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ==========================================================================
    SKILLS SECTION
    ========================================================================== */
+/* Keep the focus list quiet and consistent with the surrounding card design. */
+.focus-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
 }
 
 .skills-card {
-  background-color: var(--bg-secondary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: var(--space-6);
-  box-shadow: var(--card-shadow);
-  transition: all var(--transition-normal);
+  padding: var(--space-5);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .skills-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
-  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  border-color: rgba(var(--accent-rgb), 0.55);
 }
 
 .skills-card h3 {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   color: var(--text-primary);
   border-bottom: 1px solid var(--border-color);
   padding-bottom: var(--space-2);
@@ -858,10 +955,10 @@ select {
 }
 
 .skill-tag {
-  font-size: 0.8rem;
-  font-weight: 550;
-  padding: var(--space-1) var(--space-3);
-  background-color: var(--bg-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  background: transparent;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -2506,20 +2603,6 @@ textarea.form-input {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.8);
-}
-
-.chatbot-launcher-aura {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 115%;
-  height: 115%;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.4) 0%, transparent 70%);
-  filter: blur(10px);
-  z-index: -1;
-  animation: pulseDot 2.5s infinite alternate;
 }
 
 .chatbot-launcher-icon {
