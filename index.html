@@ -7,19 +7,32 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <!-- Primary SEO Meta Tags -->
-    <title>Adrian Cerenado — Developer & IT Support Specialist</title>
-    <meta name="title" content="Adrian Cerenado — Developer & IT Support Specialist">
+    <title>Adrian Cerenado — Web Developer</title>
+    <meta name="title" content="Adrian Cerenado — Web Developer ">
     <meta name="description"
         content="Portfolio of Adrian Cerenado, showcasing web applications, system development projects, technical skills, certifications, experience, and IT support journey.">
     <meta name="keywords"
         content="Adrian Cerenado, developer portfolio, full stack developer, php developer, systems developer, IT support, certifications, web development">
     <meta name="author" content="Adrian Cerenado">
 
+    <link rel="icon" type="image/png" href="assets/adrian_transparent.png">
 
 
-    <!-- Google Fonts Preconnect -->
+
+    <!-- Google Fonts Preconnect & Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=UnifrakturCook:wght@700&family=Grenze+Gotisch:wght@600;700;800;900&family=Caveat:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Instant Theme Init Script (Prevent Flash) -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -38,7 +51,7 @@
 
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261128-vector-art">
 </head>
 
 <body>
@@ -51,10 +64,8 @@
     <header class="header" id="header">
         <div class="container nav-container">
             <a href="#home" class="logo">
-                <div class="logo-name">
-                    <span class="name">Adrian Cerenado</span>
-                    <span class="role">Developer & IT Support Specialist</span>
-                </div>
+                <img class="logo-portrait" src="assets/adrian_transparent.png" alt="Adrian Cerenado" width="48"
+                    height="48">
             </a>
 
             <nav aria-label="Primary Navigation">
@@ -69,25 +80,31 @@
             </nav>
 
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                    <!-- Sun Icon -->
-                    <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                        viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <!-- Moon Icon -->
-                    <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                        viewBox="0 0 24 24">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"
+                    title="Switch between Dark and Light mode">
+                    <span class="theme-switch-track">
+                        <span class="theme-option theme-option-light" aria-hidden="true">
+                            <svg class="sun-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </span>
+                        <span class="theme-option theme-option-dark" aria-hidden="true">
+                            <svg class="moon-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </span>
+                        <span class="theme-switch-thumb" aria-hidden="true"></span>
+                    </span>
                 </button>
 
                 <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
@@ -111,73 +128,80 @@
 
         <!-- Hero Section -->
         <section class="section hero-section" id="home">
-            <div class="container grid-2">
-                <div class="hero-left reveal-left">
-                    <div class="hero-status" id="avail-status">AVAILABLE FOR OPPORTUNITIES</div>
-                    <h1 class="hero-title">Building digital solutions that solve real problems.</h1>
-                    <p class="hero-subtitle">Developer focused on building useful, reliable, and user-friendly digital
-                        experiences.</p>
-                    <p class="hero-intro">Hi, I'm Adrian Cerenado — a developer passionate about web applications,
-                        system development, database design, and continuous learning.</p>
+            <div class="container hero-container">
+                <div class="hero-main-grid">
+                    <!-- Left Profile & Intro -->
+                    <div class="hero-editorial-left reveal-left">
+                        <div class="hero-status" id="avail-status">I'm</div>
+                        <h1 class="hero-title hero-title-minimalist">Adrian Cerenado</h1>
+                        <p class="hero-subtitle"><span>Web Developer</span></p>
 
-                    <div class="hero-ctas">
-                        <a href="#projects" class="btn btn-primary">View My Projects &rarr;</a>
-                        <a href="#contact" class="btn btn-secondary">Contact Me &rarr;</a>
+                        <div class="hero-ctas">
+                            <a href="#projects" class="btn btn-primary">View My Projects &rarr;</a>
+                            <a href="#contact" class="btn btn-secondary">Let's Talk &rarr;</a>
+                        </div>
+
+                        <div class="hero-socials">
+                            <a href="https://github.com/Adriannn13" target="_blank" rel="noopener"
+                                class="hero-social-link" aria-label="GitHub Profile">
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/1HWYCBjPuV/" target="_blank" rel="noopener"
+                                class="hero-social-link" aria-label="Facebook Profile">
+                                <span>Facebook</span>
+                            </a>
+                            <a href="https://www.instagram.com/adrnz.1?igsh=bmU4bm11YWJiaWxm" target="_blank"
+                                rel="noopener" class="hero-social-link" aria-label="Instagram Profile">
+                                <span>Instagram</span>
+                            </a>
+                            <a href="mailto:adriancerenado2@gmail.com" class="hero-social-link"
+                                aria-label="Email Adrian">
+                                <span>Email</span>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="hero-socials">
-                        <a href="https://www.facebook.com/share/1HWYCBjPuV/" target="_blank" rel="noopener"
-                            class="hero-social-link" aria-label="Facebook Profile">
-                            <span>Facebook</span>
-                        </a>
-                        <a href="https://www.instagram.com/adrnz.1?igsh=bmU4bm11YWJiaWxm" target="_blank" rel="noopener"
-                            class="hero-social-link" aria-label="Instagram Profile">
-                            <span>Instagram</span>
-                        </a>
-                        <a href="https://github.com/Adriannn13" target="_blank" rel="noopener" class="hero-social-link"
-                            aria-label="GitHub Profile">
-                            <span>GitHub</span>
-                        </a>
-                        <a href="mailto:adriancerenado2@gmail.com" class="hero-social-link" aria-label="Email Adrian">
-                            <span>Email</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hero-right reveal-right delay-1">
-                    <div class="portrait-frame">
-                        <div class="portrait-glow-aura"></div>
-
-                        <!-- Cursor-directed portrait frames -->
-                        <div class="portrait-slideshow portrait-look" id="portrait-look">
-                            <img src="assets/center.jpg.png" class="slide active" id="portrait-image" alt="Adrian Cerenado Portrait" loading="eager" decoding="async">
+                    <!-- Right Realistic Photo (No box, transparent bg, minimalist) -->
+                    <div class="hero-portrait-right reveal-right delay-1">
+                        <div class="hero-seamless-photo-wrap" id="realist-portrait-wrap">
+                            <img src="assets/adrian_transparent.png" alt="Adrian Cerenado — Web Developer"
+                                class="hero-seamless-img" id="hero-portrait-img" loading="eager" decoding="async">
                         </div>
                     </div>
                 </div>
-
-            </div>
-            </div>
             </div>
         </section>
 
         <!-- Trust Indicators Bar -->
-        <div class="trust-indicators reveal">
-            <div class="container trust-grid">
-                <div class="trust-item">
-                    <span class="trust-val">3+</span>
-                    <span class="trust-label">Projects Completed</span>
+        <div class="trust-indicators reveal" aria-label="Portfolio highlights">
+            <div class="trust-marquee">
+                <div class="container trust-grid">
+                    <div class="trust-item">
+                        <span class="trust-val">3+</span>
+                        <span class="trust-label">Projects Completed</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-val">Web & Systems</span>
+                        <span class="trust-label">Primary Expertise</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-val">IT Infrastructure</span>
+                        <span class="trust-label">Technical Support</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-val">Continuous Growth</span>
+                        <span class="trust-label">Focused Mindset</span>
+                    </div>
                 </div>
-                <div class="trust-item">
-                    <span class="trust-val">Web & Systems</span>
-                    <span class="trust-label">Primary Expertise</span>
-                </div>
-                <div class="trust-item">
-                    <span class="trust-val">IT Infrastructure</span>
-                    <span class="trust-label">Technical Support</span>
-                </div>
-                <div class="trust-item">
-                    <span class="trust-val">Continuous Growth</span>
-                    <span class="trust-label">Focused Mindset</span>
+                <div class="container trust-grid trust-grid-copy" aria-hidden="true">
+                    <div class="trust-item"><span class="trust-val">3+</span><span class="trust-label">Projects
+                            Completed</span></div>
+                    <div class="trust-item"><span class="trust-val">Web &amp; Systems</span><span
+                            class="trust-label">Primary Expertise</span></div>
+                    <div class="trust-item"><span class="trust-val">IT Infrastructure</span><span
+                            class="trust-label">Technical Support</span></div>
+                    <div class="trust-item"><span class="trust-val">Continuous Growth</span><span
+                            class="trust-label">Focused Mindset</span></div>
                 </div>
             </div>
         </div>
@@ -204,10 +228,14 @@
                     </div>
 
                     <figure class="workspace-card reveal-right delay-1">
-                        <img src="assets/setup.jpg" alt="Adrian's personal development workspace with a laptop, monitor, keyboard, and desk clock">
+                        <div class="workspace-slideshow" id="workspace-slideshow" aria-label="Workspace and project image slideshow">
+                            <img id="workspace-slide-image" src="assets/setup.jpg" alt="Adrian's development workspace" loading="lazy">
+                            <button class="workspace-slide-control previous" type="button" aria-label="Previous image">&#8249;</button>
+                            <button class="workspace-slide-control next" type="button" aria-label="Next image" title="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+                            <div class="workspace-slide-dots" id="workspace-slide-dots" aria-label="Choose a slideshow image"></div>
+                        </div>
                         <figcaption class="workspace-card-content">
-                            <span class="workspace-card-label">My Workspace</span>
-                            <p id="workspace-description">This is the simple setup where I do most of my learning and project work. I like keeping it practical: a laptop, an extra screen, and a few essentials that help me stay organized. It is not a fancy studio, but it is a space that keeps me focused, lets me solve problems without distractions, and reminds me that steady progress matters more than having the perfect setup.</p>
+                            <span class="workspace-card-label">My Workspace &amp; Projects</span>
                         </figcaption>
                     </figure>
                 </div>
@@ -530,20 +558,12 @@
 
                 <!-- Col 4: Connect & Utilities -->
                 <div class="footer-col">
-                    <h4 class="footer-heading">Connect &amp; Tools</h4>
+                    <h4 class="footer-heading">Connect</h4>
                     <div class="footer-tools-list">
                         <a href="mailto:adriancerenado2@gmail.com" class="footer-contact-item">
                             <span class="footer-contact-icon">✉️</span>
                             <span class="footer-contact-text">adriancerenado2@gmail.com</span>
                         </a>
-                        <button type="button" class="footer-tool-btn" id="footer-chat-trigger">
-                            <span class="footer-tool-icon">💬</span>
-                            <span>Ask AI Assistant</span>
-                        </button>
-                        <button type="button" class="footer-tool-btn" id="footer-cmd-trigger">
-                            <span class="footer-tool-icon">⚡</span>
-                            <span>Command Palette <kbd>Ctrl+K</kbd></span>
-                        </button>
                         <a href="#contact" class="footer-tool-btn">
                             <span class="footer-tool-icon">✉️</span>
                             <span>Get In Touch</span>
@@ -642,105 +662,7 @@
         </div>
     </div>
 
-    <!-- Command Palette Modal -->
-    <div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
-        <div class="cmd-palette-container">
-            <div class="cmd-palette-search-box">
-                <span class="cmd-palette-icon">🔍</span>
-                <input type="text" class="cmd-palette-input" id="cmd-palette-input"
-                    placeholder="Type a command or search portfolio..." autocomplete="off">
-            </div>
-            <ul class="cmd-palette-results" id="cmd-palette-results">
-                <!-- Rendered Dynamically -->
-            </ul>
-            <div class="cmd-palette-footer">
-                <span><kbd>↑↓</kbd> Select</span>
-                <span><kbd>Enter</kbd> Execute</span>
-                <span><kbd>Esc</kbd> Close</span>
-            </div>
-        </div>
-    </div>
 
-    <!-- Floating Search Button Trigger (mainly for mobile or quick accessibility) -->
-    <button class="floating-search-trigger" id="floating-search-trigger" aria-label="Open Search Command Palette"
-        title="Command Palette (Ctrl+K)">
-        🔍
-    </button>
-
-    <!-- ==========================================================================
-       AI PORTFOLIO CHATBOT ASSISTANT
-       ========================================================================== -->
-    <!-- Floating Chatbot Launcher Button -->
-    <div class="chatbot-launcher-wrapper" id="chatbot-launcher-wrapper">
-        <button class="chatbot-launcher-btn" id="chatbot-launcher-btn" aria-label="Open AI Portfolio Assistant"
-            title="Ask AI Portfolio Assistant">
-            <div class="chatbot-launcher-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    <circle cx="8.5" cy="10" r="1" fill="currentColor"></circle>
-                    <circle cx="12" cy="10" r="1" fill="currentColor"></circle>
-                    <circle cx="15.5" cy="10" r="1" fill="currentColor"></circle>
-                </svg>
-            </div>
-            <span class="chatbot-launcher-text">Ask AI</span>
-            <span class="chatbot-pulse-dot"></span>
-        </button>
-    </div>
-
-    <!-- Chatbot Window Panel -->
-    <div class="chatbot-panel" id="chatbot-panel" role="dialog" aria-modal="false" aria-labelledby="chatbot-title">
-        <div class="chatbot-panel-header">
-            <div class="chatbot-header-left">
-                <div class="chatbot-avatar">
-                    <span class="chatbot-avatar-icon">🤖</span>
-                    <span class="chatbot-status-indicator"></span>
-                </div>
-                <div class="chatbot-header-info">
-                    <h3 class="chatbot-title" id="chatbot-title">Adrian's AI Assistant</h3>
-                    <span class="chatbot-subtitle">Instant answers &bull; Portfolio Intelligence</span>
-                </div>
-            </div>
-            <div class="chatbot-header-actions">
-                <button class="chatbot-action-btn" id="chatbot-clear-btn" title="Reset conversation"
-                    aria-label="Reset chat">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2">
-                        </path>
-                    </svg>
-                </button>
-                <button class="chatbot-action-btn" id="chatbot-close-btn" title="Close chat"
-                    aria-label="Close chat">✕</button>
-            </div>
-        </div>
-
-        <!-- Dynamic Quick Suggestion Chips Carousel -->
-        <div class="chatbot-suggestions-bar" id="chatbot-suggestions-bar">
-            <!-- Rendered Dynamically -->
-        </div>
-
-        <!-- Chat Message Log -->
-        <div class="chatbot-messages" id="chatbot-messages">
-            <!-- Messages rendered dynamically -->
-        </div>
-
-        <!-- Chat Input Form -->
-        <form class="chatbot-input-form" id="chatbot-input-form">
-            <input type="text" class="chatbot-input" id="chatbot-input"
-                placeholder="Ask about projects, tech stack, hiring..." autocomplete="off" maxlength="280">
-            <button type="submit" class="chatbot-send-btn" id="chatbot-send-btn" aria-label="Send message">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-            </button>
-        </form>
-        <div class="chatbot-footer-hint">
-            <span>Powered by Adrian Cerenado's verified portfolio intelligence</span>
-        </div>
-    </div>
 
     <!-- Custom 404 Error Overlay Section (rendered inside main container if invalid route triggered) -->
     <template id="template-404">
@@ -765,57 +687,70 @@
             const data = window.PortfolioData;
 
             /* ======================================================================
-               PORTRAIT EYE TRACKING
+               HERO PHOTO SUBTLE 3D PARALLAX
                ====================================================================== */
-            const portraitLook = document.getElementById("portrait-look");
-            const portraitImage = document.getElementById("portrait-image");
-            if (portraitLook && portraitImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                const portraitFrames = {
-                    center: "assets/center.jpg.png",
-                    up: "assets/up.jpg.png",
-                    upRight: "assets/up-right.jpg.png",
-                    right: "assets/right.jpg.png",
-                    // Uses the down frame until assets/down-right.jpg.png is added.
-                    downRight: "assets/down.jpg.png",
-                    down: "assets/down.jpg.png",
-                    downLeft: "assets/down-left.jpg.png",
-                    left: "assets/left.jpg.png",
-                    upLeft: "assets/up-left.jpg.png"
-                };
-                let activeDirection = "center";
+            const portraitWrap = document.getElementById("realist-portrait-wrap");
+            const heroImg = portraitWrap ? portraitWrap.querySelector(".hero-seamless-img") : null;
 
-                Object.values(portraitFrames).forEach((src) => {
-                    const frame = new Image();
-                    frame.src = src;
+            if (portraitWrap && heroImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                portraitWrap.addEventListener("mousemove", (e) => {
+                    const rect = portraitWrap.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -4;
+                    const rotateY = ((x - centerX) / centerX) * 4;
+
+                    heroImg.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
                 });
 
-                const directions = ["right", "downRight", "down", "downLeft", "left", "upLeft", "up", "upRight"];
-                document.addEventListener("pointermove", (event) => {
-                    if (event.pointerType !== "mouse") return;
-
-                    const bounds = portraitLook.getBoundingClientRect();
-                    const x = event.clientX - (bounds.left + bounds.width / 2);
-                    const y = event.clientY - (bounds.top + bounds.height / 2);
-                    const distance = Math.hypot(x, y);
-                    const direction = distance < Math.max(28, bounds.width * 0.12)
-                        ? "center"
-                        : directions[(Math.round(Math.atan2(y, x) / (Math.PI / 4)) + 8) % 8];
-
-                    if (direction !== activeDirection) {
-                        activeDirection = direction;
-                        portraitLook.dataset.direction = direction;
-                        portraitImage.classList.add("is-switching");
-                        portraitImage.onload = () => portraitImage.classList.remove("is-switching");
-                        portraitImage.onerror = () => portraitImage.classList.remove("is-switching");
-                        portraitImage.src = portraitFrames[direction];
-                    }
+                portraitWrap.addEventListener("mouseleave", () => {
+                    heroImg.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
                 });
+            }
 
-                window.addEventListener("blur", () => {
-                    activeDirection = "center";
-                    portraitLook.dataset.direction = "center";
-                    portraitImage.src = portraitFrames.center;
-                });
+            /* ======================================================================
+               ROTATING HERO ROLE TYPEWRITER
+               ====================================================================== */
+            const roleLine = document.querySelector(".hero-subtitle span");
+            if (roleLine) {
+                const roleMessages = [
+                    "Web Developer",
+                    "BS Information Systems Graduate S.Y. 2025-2026",
+                    "Best Capstone",
+                    "Open for web commissions",
+                    "I grow through curiosity and practice."
+                ];
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    roleLine.textContent = roleMessages[0];
+                } else {
+                    let messageIndex = 0;
+                    let characterCount = 0;
+                    let deleting = false;
+                    const typeRoleMessage = () => {
+                        const message = roleMessages[messageIndex];
+                        if (!deleting) {
+                            characterCount++;
+                            roleLine.textContent = message.slice(0, characterCount);
+                            if (characterCount >= message.length) {
+                                window.setTimeout(() => { deleting = true; typeRoleMessage(); }, 3000);
+                                return;
+                            }
+                        } else {
+                            characterCount--;
+                            roleLine.textContent = message.slice(0, characterCount);
+                            if (characterCount <= 0) {
+                                deleting = false;
+                                messageIndex = (messageIndex + 1) % roleMessages.length;
+                                window.setTimeout(typeRoleMessage, 350);
+                                return;
+                            }
+                        }
+                        window.setTimeout(typeRoleMessage, deleting ? 24 : 48);
+                    };
+                    window.setTimeout(typeRoleMessage, 450);
+                }
             }
             if (!data) {
                 console.error("PortfolioData failed to load.");
@@ -823,52 +758,86 @@
             }
 
             /* ======================================================================
-               WORKSPACE DESCRIPTION TYPEWRITER
+               WORKSPACE & PROJECT IMAGE SLIDESHOW
                ====================================================================== */
-            const workspaceDescription = document.getElementById("workspace-description");
-            if (workspaceDescription && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                const fullDescription = workspaceDescription.textContent.trim();
-                workspaceDescription.setAttribute("aria-label", fullDescription);
+            const workspaceSlideshow = document.getElementById("workspace-slideshow");
+            const workspaceSlideImage = document.getElementById("workspace-slide-image");
+            const workspaceDots = document.getElementById("workspace-slide-dots");
+            if (workspaceSlideshow && workspaceSlideImage && workspaceDots) {
+                const slides = [
+                    { src: "assets/setup.jpg", alt: "Adrian's development workspace" },
+                    { src: "assets/catering_landing.png", alt: "Jemmerific Catering Services web application" },
+                    { src: "assets/car_landing.png", alt: "Car Marketplace and Costing System" },
+                    { src: "assets/mycats_landing.png", alt: "MYCATS feline management system" }
+                ];
+                let activeSlide = 0;
+                let slideshowTimer;
 
-                const typeDescription = () => {
-                    let characterIndex = 0;
-                    workspaceDescription.textContent = "";
-                    workspaceDescription.classList.add("is-typing");
-
-                    const typeNextCharacter = () => {
-                        workspaceDescription.textContent += fullDescription.charAt(characterIndex);
-                        characterIndex += 1;
-                        if (characterIndex < fullDescription.length) {
-                            window.setTimeout(typeNextCharacter, 11);
-                        } else {
-                            workspaceDescription.classList.remove("is-typing");
-                        }
-                    };
-                    typeNextCharacter();
+                const showSlide = (index) => {
+                    activeSlide = (index + slides.length) % slides.length;
+                    workspaceSlideImage.classList.add("is-changing");
+                    window.setTimeout(() => {
+                        workspaceSlideImage.src = slides[activeSlide].src;
+                        workspaceSlideImage.alt = slides[activeSlide].alt;
+                        workspaceSlideImage.classList.remove("is-changing");
+                    }, 180);
+                    [...workspaceDots.children].forEach((dot, dotIndex) => {
+                        dot.classList.toggle("active", dotIndex === activeSlide);
+                        dot.setAttribute("aria-current", dotIndex === activeSlide ? "true" : "false");
+                    });
+                };
+                const stopSlideshow = () => window.clearInterval(slideshowTimer);
+                const startSlideshow = () => {
+                    stopSlideshow();
+                    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        slideshowTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+                    }
                 };
 
-                const workspaceObserver = new IntersectionObserver((entries) => {
-                    if (entries[0].isIntersecting) {
-                        typeDescription();
-                        workspaceObserver.disconnect();
-                    }
-                }, { threshold: 0.35 });
-                workspaceObserver.observe(workspaceDescription);
+                slides.forEach((slide, index) => {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = `workspace-slide-dot${index === 0 ? " active" : ""}`;
+                    dot.setAttribute("aria-label", `Show image ${index + 1} of ${slides.length}`);
+                    dot.setAttribute("aria-current", index === 0 ? "true" : "false");
+                    dot.addEventListener("click", () => { showSlide(index); startSlideshow(); });
+                    workspaceDots.appendChild(dot);
+                });
+                workspaceSlideshow.querySelector(".previous").addEventListener("click", () => { showSlide(activeSlide - 1); startSlideshow(); });
+                workspaceSlideshow.querySelector(".next").addEventListener("click", () => { showSlide(activeSlide + 1); startSlideshow(); });
+                workspaceSlideshow.addEventListener("mouseenter", stopSlideshow);
+                workspaceSlideshow.addEventListener("mouseleave", startSlideshow);
+                workspaceSlideshow.addEventListener("focusin", stopSlideshow);
+                workspaceSlideshow.addEventListener("focusout", (event) => {
+                    if (!workspaceSlideshow.contains(event.relatedTarget)) startSlideshow();
+                });
+                startSlideshow();
             }
 
             /* ==========================================================================
                THEME TOGGLE SETUP
                ========================================================================== */
             const themeToggle = document.getElementById("theme-toggle");
-            const currentTheme = localStorage.getItem("theme") || "light";
+            const currentTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-            document.documentElement.setAttribute("data-theme", currentTheme);
-
-            themeToggle.addEventListener("click", () => {
-                const theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+            function applyTheme(theme) {
                 document.documentElement.setAttribute("data-theme", theme);
                 localStorage.setItem("theme", theme);
-            });
+                if (themeToggle) {
+                    const nextMode = theme === "dark" ? "Light" : "Dark";
+                    themeToggle.setAttribute("title", `Switch to ${nextMode} mode`);
+                    themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
+                }
+            }
+
+            applyTheme(currentTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", () => {
+                    const theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+                    applyTheme(theme);
+                });
+            }
 
             /* ==========================================================================
                DYNAMIC COMPONENT RENDERING
@@ -1928,138 +1897,6 @@
             }
 
             /* ==========================================================================
-               COMMAND PALETTE SYSTEM
-               ========================================================================== */
-            const cmdPalette = document.getElementById("cmd-palette");
-            const cmdInput = document.getElementById("cmd-palette-input");
-            const cmdResults = document.getElementById("cmd-palette-results");
-            const searchTrigger = document.getElementById("floating-search-trigger");
-
-            let commands = [
-                { name: "Go to Projects", action: () => navigateToSection("projects"), icon: "🚀", shortcut: "G P" },
-                { name: "Go to Experience", action: () => navigateToSection("experience"), icon: "💼", shortcut: "G E" },
-                { name: "Go to Certifications", action: () => navigateToSection("certifications"), icon: "🎓", shortcut: "G C" },
-                { name: "Go to Blog", action: () => navigateToSection("blog"), icon: "✍️", shortcut: "G B" },
-                { name: "Open GitHub Profile", action: () => window.open(data.personal.socials.github, "_blank"), icon: "💻", shortcut: "O G" },
-                { name: "Contact Adrian", action: () => navigateToSection("contact"), icon: "✉️", shortcut: "G M" },
-                { name: "Download PDF Resume", action: () => window.open("#", "_self"), icon: "📄", shortcut: "D R" },
-                { name: "Toggle Dark / Light Mode", action: () => document.getElementById("theme-toggle").click(), icon: "🌓", shortcut: "T T" }
-            ];
-
-            let selectedIndex = 0;
-            let visibleCommands = [...commands];
-
-            function navigateToSection(id) {
-                closeCmdPalette();
-                document.getElementById(id).scrollIntoView({ behavior: "smooth" });
-                window.location.hash = `#${id}`;
-            }
-
-            function openCmdPalette() {
-                cmdPalette.classList.add("open");
-                document.body.classList.add("modal-open");
-                cmdInput.value = "";
-                filterCommands("");
-                setTimeout(() => cmdInput.focus(), 50);
-            }
-
-            function closeCmdPalette() {
-                cmdPalette.classList.remove("open");
-                document.body.classList.remove("modal-open");
-            }
-
-            function filterCommands(query) {
-                visibleCommands = commands.filter(cmd =>
-                    cmd.name.toLowerCase().includes(query.toLowerCase())
-                );
-                selectedIndex = 0;
-                renderPaletteResults();
-            }
-
-            function renderPaletteResults() {
-                cmdResults.innerHTML = "";
-                if (visibleCommands.length === 0) {
-                    cmdResults.innerHTML = `<li style="padding: var(--space-4) var(--space-5); text-align: center; color: var(--text-secondary);">No commands found.</li>`;
-                    return;
-                }
-
-                visibleCommands.forEach((cmd, idx) => {
-                    const li = document.createElement("li");
-                    li.className = "cmd-palette-item";
-                    if (idx === selectedIndex) li.classList.add("selected");
-
-                    li.innerHTML = `
-            <div class="cmd-palette-item-left">
-              <span class="cmd-palette-item-icon">${cmd.icon}</span>
-              <span>${cmd.name}</span>
-            </div>
-            <span class="cmd-palette-item-shortcut">${cmd.shortcut}</span>
-          `;
-
-                    li.addEventListener("click", () => {
-                        cmd.action();
-                        closeCmdPalette();
-                    });
-
-                    cmdResults.appendChild(li);
-                });
-            }
-
-            // Keyboard Palette Traversal & Command triggers
-            cmdInput.addEventListener("input", (e) => {
-                filterCommands(e.target.value);
-            });
-
-            cmdInput.addEventListener("keydown", (e) => {
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    selectedIndex = (selectedIndex + 1) % visibleCommands.length;
-                    renderPaletteResults();
-                    ensureSelectedVisible();
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    selectedIndex = (selectedIndex - 1 + visibleCommands.length) % visibleCommands.length;
-                    renderPaletteResults();
-                    ensureSelectedVisible();
-                } else if (e.key === "Enter") {
-                    e.preventDefault();
-                    if (visibleCommands[selectedIndex]) {
-                        visibleCommands[selectedIndex].action();
-                        closeCmdPalette();
-                    }
-                } else if (e.key === "Escape") {
-                    closeCmdPalette();
-                }
-            });
-
-            function ensureSelectedVisible() {
-                const items = cmdResults.querySelectorAll(".cmd-palette-item");
-                if (items[selectedIndex]) {
-                    items[selectedIndex].scrollIntoView({ block: "nearest" });
-                }
-            }
-
-            // Global shortcut handler (Ctrl + K)
-            window.addEventListener("keydown", (e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-                    e.preventDefault();
-                    if (cmdPalette.classList.contains("open")) {
-                        closeCmdPalette();
-                    } else {
-                        openCmdPalette();
-                    }
-                }
-            });
-
-            // Hook triggers
-            searchTrigger.addEventListener("click", openCmdPalette);
-            cmdPalette.addEventListener("click", (e) => {
-                if (e.target === cmdPalette) {
-                    closeCmdPalette();
-                }
-            });
-
-            /* ==========================================================================
                CONTACT FORM VALIDATION & ACTIONS
                ========================================================================== */
             const contactForm = document.getElementById("contact-form");
@@ -2127,465 +1964,6 @@
                     formStatus.classList.add("error");
                 }
             }
-
-            /* ==========================================================================
-               AI PORTFOLIO CHATBOT INTELLIGENCE ENGINE
-               ========================================================================== */
-            const chatbotLauncher = document.getElementById("chatbot-launcher-btn");
-            const chatbotPanel = document.getElementById("chatbot-panel");
-            const chatbotCloseBtn = document.getElementById("chatbot-close-btn");
-            const chatbotClearBtn = document.getElementById("chatbot-clear-btn");
-            const chatbotMessages = document.getElementById("chatbot-messages");
-            const chatbotInputForm = document.getElementById("chatbot-input-form");
-            const chatbotInput = document.getElementById("chatbot-input");
-            const chatbotSuggestions = document.getElementById("chatbot-suggestions-bar");
-            const footerChatTrigger = document.getElementById("footer-chat-trigger");
-            const footerCmdTrigger = document.getElementById("footer-cmd-trigger");
-
-            // Add Chatbot command to Command Palette
-            commands.unshift({
-                name: "Ask AI Portfolio Assistant",
-                action: () => openChatbot(),
-                icon: "🤖",
-                shortcut: "A I"
-            });
-
-            const defaultPromptChips = [
-                { label: "🚀 Featured Projects", query: "Tell me about your projects" },
-                { label: "🛠️ Tech Stack & Skills", query: "What technologies and skills do you have?" },
-                { label: "🍽️ Jemmerific Catering", query: "Tell me about Jemmerific Catering project" },
-                { label: "🚗 Car Marketplace", query: "Tell me about Car Marketplace system" },
-                { label: "🐱 MYCATS Pet Portal", query: "Tell me about MYCATS project" },
-                { label: "🎓 Certifications", query: "What certifications do you have?" },
-                { label: "✉️ How to Contact", query: "How can I contact Adrian?" },
-                { label: "📄 Download CV", query: "How can I get your resume?" }
-            ];
-
-            let chatHistory = [];
-            let isBotResponding = false;
-
-            function openChatbot() {
-                chatbotPanel.classList.add("active");
-                chatbotLauncher.classList.add("hidden");
-                if (chatbotMessages.children.length === 0) {
-                    initChatWelcome();
-                }
-                setTimeout(() => chatbotInput.focus(), 150);
-            }
-
-            function closeChatbot() {
-                chatbotPanel.classList.remove("active");
-                chatbotLauncher.classList.remove("hidden");
-            }
-
-            function toggleChatbot() {
-                if (chatbotPanel.classList.contains("active")) {
-                    closeChatbot();
-                } else {
-                    openChatbot();
-                }
-            }
-
-            function initChatWelcome() {
-                chatbotMessages.innerHTML = "";
-                const welcomeHtml = `
-                    <p>👋 Hello! I am <strong>Adrian's Portfolio AI Assistant</strong>.</p>
-                    <p>I know everything about Adrian Cerenado's web systems, database design, full-stack projects, certifications, and technical experience.</p>
-                    <p>Ask me any question below, or tap a suggestion chip to start exploring!</p>
-                `;
-                appendBotBubble(welcomeHtml, [
-                    { label: "🚀 Projects Overview", query: "Tell me about your projects" },
-                    { label: "🛠️ Tech Stack", query: "What is your tech stack?" },
-                    { label: "💡 Double-booking Solution", query: "How did you prevent double bookings in Jemmerific?" },
-                    { label: "🎓 Certifications", query: "Show certifications" }
-                ]);
-                renderSuggestions(defaultPromptChips);
-            }
-
-            function renderSuggestions(chips) {
-                chatbotSuggestions.innerHTML = "";
-                chips.forEach(chip => {
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = "chatbot-chip";
-                    btn.textContent = chip.label;
-                    btn.addEventListener("click", () => {
-                        handleUserQuery(chip.query);
-                    });
-                    chatbotSuggestions.appendChild(btn);
-                });
-            }
-
-            function appendUserBubble(text) {
-                const bubble = document.createElement("div");
-                bubble.className = "chatbot-msg chatbot-msg-user";
-                bubble.innerHTML = `<div class="chatbot-bubble">${escapeHtml(text)}</div>`;
-                chatbotMessages.appendChild(bubble);
-                scrollChatToBottom();
-            }
-
-            function appendBotBubble(htmlContent, followUpChips = []) {
-                const bubble = document.createElement("div");
-                bubble.className = "chatbot-msg chatbot-msg-bot";
-
-                const bubbleContent = document.createElement("div");
-                bubbleContent.className = "chatbot-bubble";
-                bubbleContent.innerHTML = htmlContent;
-
-                // Add follow-up action buttons if present
-                if (followUpChips && followUpChips.length > 0) {
-                    const followUpContainer = document.createElement("div");
-                    followUpContainer.className = "chatbot-followups";
-                    followUpChips.forEach(item => {
-                        const chipBtn = document.createElement("button");
-                        chipBtn.type = "button";
-                        chipBtn.className = "chatbot-inline-chip";
-                        chipBtn.textContent = item.label;
-                        chipBtn.addEventListener("click", () => {
-                            handleUserQuery(item.query);
-                        });
-                        followUpContainer.appendChild(chipBtn);
-                    });
-                    bubbleContent.appendChild(followUpContainer);
-                }
-
-                bubble.appendChild(bubbleContent);
-                chatbotMessages.appendChild(bubble);
-                scrollChatToBottom();
-            }
-
-            function showTypingIndicator() {
-                const indicator = document.createElement("div");
-                indicator.className = "chatbot-msg chatbot-msg-bot chatbot-typing-msg";
-                indicator.id = "chatbot-typing-indicator";
-                indicator.innerHTML = `
-                    <div class="chatbot-bubble typing-bubble">
-                        <span class="typing-dot"></span>
-                        <span class="typing-dot"></span>
-                        <span class="typing-dot"></span>
-                    </div>
-                `;
-                chatbotMessages.appendChild(indicator);
-                scrollChatToBottom();
-            }
-
-            function removeTypingIndicator() {
-                const el = document.getElementById("chatbot-typing-indicator");
-                if (el) el.remove();
-            }
-
-            function scrollChatToBottom() {
-                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-            }
-
-            function escapeHtml(str) {
-                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-            }
-
-            function handleUserQuery(queryText) {
-                if (!queryText || isBotResponding) return;
-                const cleanQuery = queryText.trim();
-                if (!cleanQuery) return;
-
-                appendUserUserQuery(cleanQuery);
-            }
-
-            function appendUserUserQuery(query) {
-                appendUserBubble(query);
-                chatbotInput.value = "";
-                isBotResponding = true;
-                showTypingIndicator();
-
-                // Generate response with brief organic typing delay
-                setTimeout(() => {
-                    removeTypingIndicator();
-                    const response = generateAIResponse(query);
-                    appendBotBubble(response.html, response.followUps);
-                    if (response.globalChips && response.globalChips.length > 0) {
-                        renderSuggestions(response.globalChips);
-                    }
-                    isBotResponding = false;
-                }, 450 + Math.random() * 250);
-            }
-
-            function generateAIResponse(query) {
-                const q = query.toLowerCase();
-
-                // 1. Jemmerific Catering Project / Booking
-                if (q.includes("jemmerific") || q.includes("catering") || q.includes("double booking") || q.includes("double-booking") || q.includes("booking system")) {
-                    const p = data.projects.find(x => x.id === "jemmerific");
-                    return {
-                        html: `
-                            <div class="chat-response-header">🍽️ <strong>${p.name}</strong></div>
-                            <p><strong>Overview:</strong> ${p.shortDescription}</p>
-                            <p><strong>Double-Booking Prevention:</strong> Adrian implemented InnoDB atomic database transactions with <code>SELECT ... FOR UPDATE</code>. The query dynamically locks selected time slots during checkout, completely preventing overlapping reservations.</p>
-                            <p><strong>Key Highlights:</strong> Real-time menu customizer with AJAX instant estimates, admin event calendar, and 60% reduction in booking turnaround time.</p>
-                            <p><strong>Tech Stack:</strong> ${p.tags.join(" • ")}</p>
-                            <div class="chat-actions-row">
-                                <a href="#/project/jemmerific" class="chat-action-btn-primary" onclick="closeChatbot()">Open Case Study &rarr;</a>
-                                <a href="${p.caseStudy.githubUrl}" target="_blank" rel="noopener" class="chat-action-btn-secondary">GitHub Repo</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🚗 Tell me about Car Marketplace", query: "Tell me about Car Marketplace" },
-                            { label: "🐱 Tell me about MYCATS", query: "Tell me about MYCATS" },
-                            { label: "🛠️ What tech stack do you use?", query: "What technologies do you use?" }
-                        ]
-                    };
-                }
-
-                // 2. Car Marketplace Project
-                if (q.includes("car") || q.includes("marketplace") || q.includes("costing") || q.includes("vehicle") || q.includes("dealership") || q.includes("inventory")) {
-                    const p = data.projects.find(x => x.id === "car-marketplace");
-                    return {
-                        html: `
-                            <div class="chat-response-header">🚗 <strong>${p.name}</strong></div>
-                            <p><strong>Overview:</strong> ${p.shortDescription}</p>
-                            <p><strong>Problem Solved:</strong> Dealerships struggled with fluctuating expenses (repairs, taxes, storage). Adrian engineered a dynamic costing ledger storing amounts in minor integer units to avoid floating-point rounding errors, providing real-time margin optimization (+15% gross profit improvement).</p>
-                            <p><strong>Tech Stack:</strong> ${p.tags.join(" • ")}</p>
-                            <div class="chat-actions-row">
-                                <a href="#/project/car-marketplace" class="chat-action-btn-primary" onclick="closeChatbot()">Open Case Study &rarr;</a>
-                                <a href="${p.caseStudy.githubUrl}" target="_blank" rel="noopener" class="chat-action-btn-secondary">GitHub Repo</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🍽️ Jemmerific Catering System", query: "Tell me about Jemmerific Catering" },
-                            { label: "🐱 MYCATS Pet Portal", query: "Tell me about MYCATS project" },
-                            { label: "💼 Adrian's Experience", query: "What is your work experience?" }
-                        ]
-                    };
-                }
-
-                // 3. MYCATS Project
-                if (q.includes("mycat") || q.includes("cat") || q.includes("feline") || q.includes("pet") || q.includes("vaccin") || q.includes("deworm") || q.includes("adoption")) {
-                    const p = data.projects.find(x => x.id === "mycats");
-                    return {
-                        html: `
-                            <div class="chat-response-header">🐱 <strong>${p.name}</strong></div>
-                            <p><strong>Overview:</strong> ${p.shortDescription}</p>
-                            <p><strong>Key Architecture:</strong> Adrian built a normalized relational schema with scheduled date evaluation for vaccination & deworming warning alerts, along with an adoption application management portal for administrators.</p>
-                            <p><strong>Tech Stack:</strong> ${p.tags.join(" • ")}</p>
-                            <div class="chat-actions-row">
-                                <a href="#/project/mycats" class="chat-action-btn-primary" onclick="closeChatbot()">Open Case Study &rarr;</a>
-                                <a href="${p.caseStudy.githubUrl}" target="_blank" rel="noopener" class="chat-action-btn-secondary">GitHub Repo</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🚀 All Projects Overview", query: "Show all projects" },
-                            { label: "🛠️ Skills & Technologies", query: "What skills do you have?" },
-                            { label: "✉️ Contact Adrian", query: "How to contact Adrian?" }
-                        ]
-                    };
-                }
-
-                // 4. All Projects / Portfolio Overview
-                if (q.includes("project") || q.includes("portfolio") || q.includes("build") || q.includes("work") || q.includes("app") || q.includes("system")) {
-                    return {
-                        html: `
-                            <div class="chat-response-header">🚀 <strong>Adrian's Featured Projects (3)</strong></div>
-                            <ul class="chat-bullet-list">
-                                <li><strong>Jemmerific Catering:</strong> Event booking platform with atomic database locking to prevent double-bookings.</li>
-                                <li><strong>Car Marketplace & Costing:</strong> Vehicle dealership portal with dynamic profit margin & repair expense ledger.</li>
-                                <li><strong>MYCATS:</strong> Feline profile & health tracking system with automated vaccination alerts.</li>
-                            </ul>
-                            <div class="chat-actions-row">
-                                <a href="#projects" class="chat-action-btn-primary" onclick="closeChatbot()">Browse Projects Grid &rarr;</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🍽️ Jemmerific Details", query: "Tell me about Jemmerific" },
-                            { label: "🚗 Car Marketplace Details", query: "Tell me about Car Marketplace" },
-                            { label: "🐱 MYCATS Details", query: "Tell me about MYCATS" }
-                        ]
-                    };
-                }
-
-                // 5. Skills & Tech Stack
-                if (q.includes("skill") || q.includes("tech") || q.includes("stack") || q.includes("technology") || q.includes("php") || q.includes("mysql") || q.includes("javascript") || q.includes("frontend") || q.includes("backend") || q.includes("database")) {
-                    const skillsByCategory = {};
-                    data.skills.forEach(s => {
-                        if (!skillsByCategory[s.category]) skillsByCategory[s.category] = [];
-                        skillsByCategory[s.category].push(s.name);
-                    });
-                    let skillsHtml = Object.entries(skillsByCategory).map(([cat, list]) =>
-                        `<li><strong>${cat}:</strong> ${list.join(", ")}</li>`
-                    ).join("");
-
-                    return {
-                        html: `
-                            <div class="chat-response-header">🛠️ <strong>Technical Capabilities & Stack</strong></div>
-                            <ul class="chat-bullet-list">${skillsHtml}</ul>
-                            <p><strong>Primary Strengths:</strong> Relational Database Design (MySQL), Full-Stack Web Development (PHP/JS), Responsive UI/UX, and IT Troubleshooting.</p>
-                            <div class="chat-actions-row">
-                                <a href="#skills" class="chat-action-btn-primary" onclick="closeChatbot()">View Skills Section &rarr;</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🚀 See Projects using PHP/MySQL", query: "Show projects built with PHP" },
-                            { label: "🎓 View Certifications", query: "Show certifications" },
-                            { label: "📄 Download Resume", query: "How can I get your resume?" }
-                        ]
-                    };
-                }
-
-                // 6. Certifications & Badges
-                if (q.includes("cert") || q.includes("cisco") || q.includes("ibm") || q.includes("credential") || q.includes("badge") || q.includes("credly")) {
-                    const certsList = data.certifications.map(c =>
-                        `<li><strong>${c.name}</strong> — ${c.organization} (${c.date})</li>`
-                    ).join("");
-
-                    return {
-                        html: `
-                            <div class="chat-response-header">🎓 <strong>Verified Industry Certifications</strong></div>
-                            <ul class="chat-bullet-list">${certsList}</ul>
-                            <p>All certifications are verified via Credly digital badges and issued by recognized industry leaders (Cisco & IBM).</p>
-                            <div class="chat-actions-row">
-                                <a href="#certifications" class="chat-action-btn-primary" onclick="closeChatbot()">Explore Certifications &rarr;</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🛠️ View Technical Skills", query: "What is your tech stack?" },
-                            { label: "💼 Work Experience", query: "What is your experience?" },
-                            { label: "✉️ Get in Touch", query: "How to contact Adrian?" }
-                        ]
-                    };
-                }
-
-                // 7. Experience / Background / Bio
-                if (q.includes("experience") || q.includes("career") || q.includes("background") || q.includes("bio") || q.includes("who is") || q.includes("about") || q.includes("who are you")) {
-                    return {
-                        html: `
-                            <div class="chat-response-header">💼 <strong>About Adrian Cerenado</strong></div>
-                            <p>${data.personal.fullBio}</p>
-                            <p><strong>Current Role:</strong> Web Developer (Freelance / AI-based) — developing custom web apps, database models, and practical IT troubleshooting solutions.</p>
-                            <p><strong>Status:</strong> <span style="color:#10B981; font-weight:700;">🟢 ${data.personal.status}</span></p>
-                            <div class="chat-actions-row">
-                                <a href="#experience" class="chat-action-btn-primary" onclick="closeChatbot()">View Timeline &rarr;</a>
-                                <a href="#contact" class="chat-action-btn-secondary" onclick="closeChatbot()">Contact Adrian</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🚀 Browse Projects", query: "Tell me about your projects" },
-                            { label: "🛠️ Tech Stack", query: "What technologies do you use?" },
-                            { label: "📄 Download CV", query: "How can I get your resume?" }
-                        ]
-                    };
-                }
-
-                // 8. Contact / Hire / Email
-                if (q.includes("contact") || q.includes("hire") || q.includes("email") || q.includes("reach") || q.includes("collaborate") || q.includes("available") || q.includes("social")) {
-                    return {
-                        html: `
-                            <div class="chat-response-header">✉️ <strong>Get In Touch with Adrian</strong></div>
-                            <p>Adrian is actively available for freelance contracts, full-time positions, and technical collaborations.</p>
-                            <p><strong>Direct Email:</strong> <a href="mailto:${data.personal.email}" style="color:var(--accent-color); font-weight:600;">${data.personal.email}</a></p>
-                            <div class="chat-actions-row">
-                                <a href="#contact" class="chat-action-btn-primary" onclick="closeChatbot()">Jump to Contact Form &rarr;</a>
-                                <a href="mailto:${data.personal.email}" class="chat-action-btn-secondary">Send Direct Email</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "📄 Download Resume", query: "How to download resume?" },
-                            { label: "🚀 View Portfolio Projects", query: "Show me your projects" }
-                        ]
-                    };
-                }
-
-                // 9. Resume / CV
-                if (q.includes("resume") || q.includes("cv") || q.includes("curriculum") || q.includes("download") || q.includes("pdf")) {
-                    return {
-                        html: `
-                            <div class="chat-response-header">📄 <strong>Adrian's Curriculum Vitae</strong></div>
-                            <p>Adrian's CV highlights full-stack web engineering, database architecture experience, verified Cisco/IBM credentials, and technical project history.</p>
-                            <div class="chat-actions-row">
-                                <a href="#resume" class="chat-action-btn-primary" onclick="closeChatbot()">View &amp; Download Resume &rarr;</a>
-                                <a href="#contact" class="chat-action-btn-secondary" onclick="closeChatbot()">Send an Opportunity</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🎓 View Certifications", query: "Show certifications" },
-                            { label: "🚀 View Projects", query: "Show projects" }
-                        ]
-                    };
-                }
-
-                // 10. Blog & Articles
-                if (q.includes("blog") || q.includes("article") || q.includes("writing") || q.includes("post") || q.includes("read")) {
-                    const posts = data.blog.map(b =>
-                        `<li><strong>${b.title}</strong> (${b.readTime})</li>`
-                    ).join("");
-                    return {
-                        html: `
-                            <div class="chat-response-header">✍️ <strong>Technical Articles &amp; Insights</strong></div>
-                            <ul class="chat-bullet-list">${posts}</ul>
-                            <p>Articles cover real-world technical hurdles like solving concurrent database locking in PHP and lessons from building production systems.</p>
-                            <div class="chat-actions-row">
-                                <a href="#blog" class="chat-action-btn-primary" onclick="closeChatbot()">Read Articles &rarr;</a>
-                            </div>
-                        `,
-                        followUps: [
-                            { label: "🍽️ Jemmerific System Details", query: "Tell me about Jemmerific" },
-                            { label: "🛠️ Tech Stack", query: "What technologies do you use?" }
-                        ]
-                    };
-                }
-
-                // 11. Greetings
-                if (q.includes("hello") || q.includes("hi") || q.includes("hey") || q.includes("good morning") || q.includes("good evening") || q.includes("sup")) {
-                    return {
-                        html: `
-                            <p>👋 Hello! Great to connect with you. How can I assist your review of Adrian Cerenado's portfolio?</p>
-                            <p>I can show you case studies, dive into database architecture, list certified technical skills, or help you connect directly with Adrian.</p>
-                        `,
-                        followUps: [
-                            { label: "🚀 Show Projects", query: "Show projects" },
-                            { label: "🛠️ Tech Stack", query: "What skills do you have?" },
-                            { label: "✉️ How to Contact", query: "How can I contact Adrian?" }
-                        ]
-                    };
-                }
-
-                // 12. Smart Fallback
-                return {
-                    html: `
-                        <p>I understand you're interested in <em>"${escapeHtml(query)}"</em>.</p>
-                        <p>Adrian's primary expertise centers on <strong>Full-Stack Web Development (PHP, JavaScript, MySQL)</strong>, database schema design, and IT technical support.</p>
-                        <p>Here are several key areas you can ask me about:</p>
-                    `,
-                    followUps: [
-                        { label: "🚀 Explore Projects", query: "Show all projects" },
-                        { label: "🛠️ View Tech Stack", query: "What skills do you have?" },
-                        { label: "🎓 Cisco/IBM Certifications", query: "Show certifications" },
-                        { label: "✉️ Contact Adrian", query: "How to contact Adrian?" }
-                    ]
-                };
-            }
-
-            // Input form submit listener
-            chatbotInputForm.addEventListener("submit", (e) => {
-                e.preventDefault();
-                handleUserQuery(chatbotInput.value);
-            });
-
-            // Chatbot button listeners
-            chatbotLauncher.addEventListener("click", openChatbot);
-            chatbotCloseBtn.addEventListener("click", closeChatbot);
-            chatbotClearBtn.addEventListener("click", initChatWelcome);
-
-            // Footer triggers
-            if (footerChatTrigger) {
-                footerChatTrigger.addEventListener("click", openChatbot);
-            }
-            if (footerCmdTrigger) {
-                footerCmdTrigger.addEventListener("click", openCmdPalette);
-            }
-
-            // Keyboard shortcut handler (Escape closes chatbot)
-            window.addEventListener("keydown", (e) => {
-                if (e.key === "Escape" && chatbotPanel.classList.contains("active")) {
-                    closeChatbot();
-                }
-            });
 
         });
     </script>

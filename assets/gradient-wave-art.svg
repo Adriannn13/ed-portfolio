@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="wave" x1="96" y1="650" x2="1110" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6559FF" stop-opacity=".08"/>
+      <stop offset=".48" stop-color="#25D9F2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#586BFF" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="mesh" x1="230" y1="760" x2="1050" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C63FF" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#23D9EF" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#6D72FF" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 360 -560 0 820 390)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00CFEA" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#00CFEA" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-glow" x="250" y="60" width="1010" height="730" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <ellipse cx="820" cy="390" rx="560" ry="360" fill="url(#glow)"/>
+  <path d="M290 735C450 635 522 516 645 438C765 362 817 548 929 484C1039 420 1062 193 1228 98" stroke="#20D7EF" stroke-opacity=".5" stroke-width="40" filter="url(#soft-glow)"/>
+  <path d="M20 660C199 621 306 697 444 658C582 619 605 442 731 377C857 312 887 554 1022 468C1157 382 1137 206 1280 105" stroke="url(#wave)" stroke-width="3"/>
+  <path d="M0 690C189 653 300 727 448 686C596 645 617 470 739 404C861 338 901 576 1035 492C1169 408 1153 231 1280 132" stroke="url(#mesh)" stroke-width="1.4"/>
+  <path d="M0 720C178 684 293 756 451 714C609 672 631 497 747 432C863 367 915 598 1048 516C1181 434 1168 257 1280 160" stroke="url(#mesh)" stroke-width="1.2"/>
+  <path d="M0 750C167 715 286 785 454 742C622 699 644 524 755 460C866 396 928 620 1061 540C1194 460 1184 283 1280 188" stroke="url(#mesh)" stroke-width="1"/>
+  <path d="M54 590C215 576 323 632 455 594C587 556 641 380 757 324C873 268 896 477 1024 400C1152 323 1124 159 1270 58" stroke="url(#mesh)" stroke-width="1.2"/>
+  <path d="M96 540C248 538 347 579 465 540C583 501 662 328 774 275C886 222 904 416 1028 344C1152 272 1116 119 1260 20" stroke="url(#mesh)" stroke-width="1"/>
+  <path d="M328 800C454 663 518 556 642 493C766 430 812 622 927 560C1042 498 1067 275 1239 179" stroke="url(#mesh)" stroke-width="1"/>
+  <path d="M376 800C490 682 548 592 659 532C770 472 819 653 930 595C1041 537 1081 333 1255 241" stroke="url(#mesh)" stroke-width="1"/>
+  <path d="M420 800C523 699 578 630 676 572C774 514 831 682 936 629C1041 576 1098 391 1270 305" stroke="url(#mesh)" stroke-width="1"/>
+</svg>
